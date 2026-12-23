@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حفلة أرينا صحارا</title>
+<style>
+:root{--ink:#f1f4fb;--dim:#98a2ba;--accent:#2b8cff;--bg:#05060b;
+  --ar:'Dubai','Segoe UI','Tahoma',sans-serif;--num:'Bahnschrift','DIN Alternate','Segoe UI',sans-serif}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--ar);touch-action:none}
+section{position:fixed;inset:0;opacity:0;visibility:hidden;transition:opacity .7s,visibility 0s .7s}
+section.on{opacity:1;visibility:visible;transition:opacity .9s .15s}
+h1,h2{font-weight:700;line-height:1.15;text-wrap:balance}
+.sub{color:var(--dim);font-size:clamp(18px,2vw,38px);line-height:1.6}
+
+/* cover */
+#cover,#end{display:grid;grid-template-rows:1fr auto;padding:9vh 7vw 0}
+#cover .t,#end h1{align-self:center}
+#cover h1{font-size:clamp(46px,9.4vw,190px)}
+#end h1{text-align:center;font-size:clamp(70px,15vw,300px)}
+#cover .sub{margin-top:2vh}
+.fascia{position:relative;height:30vh;margin:0 -7vw;direction:ltr}
+.fascia i{position:absolute;top:0;width:.36vw;background:#fff;border-radius:1px;opacity:.1}
+.on .fascia i{animation:lit .5s both;animation-delay:calc(.5s + var(--d)*1.1s)}
+.fascia i::after{content:'';position:absolute;inset:calc(100% + 1.4vh) 0 auto;height:14vh;background:linear-gradient(#6a4dff66,transparent);filter:blur(3px)}
+.fascia::before{content:'';position:absolute;left:0;right:0;top:-1.8vh;height:3px;background:var(--accent);transform:scaleX(0)}
+.on .fascia::before{transform:none;transition:transform 1.4s .4s cubic-bezier(.2,.7,.2,1)}
+@keyframes lit{from{opacity:.1}60%{opacity:1}75%{opacity:.4}to{opacity:1}}
+
+#cover .t{position:relative}
+#cover .sub{color:var(--ink)}
+.rig{position:absolute;inset:0 0 calc(30vh + 1.8vh);direction:ltr;overflow:hidden}
+.rig i{position:absolute;bottom:0;left:var(--x);width:16vh;height:125vh;margin-left:-8vh;transform-origin:50% 100%;transform:rotate(var(--a));opacity:0;background-size:100% 100%;will-change:transform,rotate,opacity}
+.rig b{position:absolute;bottom:-.7vh;left:var(--x);width:1.5vh;height:1.5vh;margin-left:-.75vh;border-radius:50%;background:#fff;box-shadow:0 0 1.6vh .5vh #9cc4ff99;opacity:.08}
+.on .rig i{animation:strike 1.3s var(--t) both cubic-bezier(.15,.7,.2,1),sway var(--s) calc(var(--t) + 1.3s) infinite ease-in-out}
+.on .rig b{animation:lamp .5s var(--t) both}
+/* last page: the beams are on, then sink to the sides and go out, the outer ones first */
+#end h1{position:relative}
+#end.on .rig i{animation:down 1.7s var(--t2) both cubic-bezier(.55,0,.5,1)}
+#end.on .rig b{animation:out .5s calc(var(--t2) + 1.25s) both}
+@keyframes down{from{opacity:var(--o);transform:rotate(var(--a))}75%{opacity:var(--o)}to{opacity:0;transform:rotate(var(--end))}}
+@keyframes out{from{opacity:1}to{opacity:.08}}
+@keyframes strike{from{opacity:0;transform:rotate(calc(var(--a) + var(--from)))}7%{opacity:1}30%{opacity:var(--o)}to{opacity:var(--o);transform:rotate(var(--a))}}
+@keyframes sway{50%{rotate:var(--v)}}
+@keyframes lamp{from{opacity:.08}15%{opacity:1}35%{opacity:.5}to{opacity:1}}
+/* typed text: an invisible full copy keeps the place, the visible one grows letter by letter */
+.type{display:grid}.type>*{grid-area:1/1}.type .ghost{visibility:hidden}
+#date .type{justify-content:center}
+.type .live.typing::after{content:'';display:inline-block;width:.07em;height:.85em;margin-inline:.05em -.12em;vertical-align:-.08em;background:var(--accent)}
+.type .live.wait::after{animation:blink .9s steps(2,jump-none) infinite}
+@keyframes blink{from{opacity:1}to{opacity:0}}
+
+/* date */
+#date{display:grid;place-content:center;text-align:center}
+#date .n{font-family:var(--num);font-weight:700;direction:ltr;font-size:19vw;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+#date .n b{color:var(--accent);font-weight:inherit}
+#date .sub{font-size:clamp(22px,3vw,58px);color:var(--ink);margin-top:3vh}
+
+/* stage size */
+#size{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:4vw;align-items:center;padding:7vh 6vw 10vh}
+#size h2{font-size:clamp(30px,3.8vw,74px)}
+#size .big{font-family:var(--num);font-weight:700;direction:ltr;text-align:right;font-size:clamp(50px,7.6vw,150px);line-height:1.1;margin:2vh 0 1vh;white-space:nowrap}
+#size .big b{color:var(--accent);font-weight:inherit;padding:0 .12em}
+#size svg{width:100%;max-height:78vh;direction:ltr;overflow:visible}
+#size .l{fill:none;stroke:var(--ink);stroke-width:.07;stroke-dasharray:1;stroke-dashoffset:1}
+#size .p{stroke:var(--accent)} #size .s{stroke-width:.24;stroke:var(--accent)} #size .d{stroke:var(--dim);stroke-width:.04}
+#size.on .l{stroke-dashoffset:0;transition:stroke-dashoffset 1.5s calc(.3s + var(--d)*.22s) cubic-bezier(.5,0,.2,1)}
+#size text{fill:var(--ink);font:700 .85px var(--num);text-anchor:middle}
+#size text.a{font:400 .62px var(--ar);fill:var(--dim)}
+
+/* full-screen renders */
+#show{background:#000}
+#show img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s}
+#show img.on{opacity:1}
+#show video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;visibility:hidden}
+
+/* progress: appears on every step, then get out of the picture */
+#hud{position:fixed;inset:auto 0 0;padding:0 3vw 2.6vh;display:flex;align-items:end;justify-content:flex-end;gap:3vw;transition:opacity .8s;z-index:5}
+#hud.hide{opacity:0}
+#nav{display:flex;gap:4px;direction:rtl}
+#nav button{width:16px;height:34px;padding:0 6px;border:0;background:none;cursor:pointer}
+#nav button::before{content:'';display:block;height:100%;background:#fff;opacity:.28;transition:opacity .3s,background .3s}
+#nav button.past::before{opacity:.95}
+#nav button.now::before{opacity:1;background:var(--accent)}
+#nav button:focus-visible{outline:2px solid var(--accent)}
+@media (max-width:800px){#size{grid-template-columns:1fr;align-content:center}#show img,#show video{object-fit:contain}}
+@media (prefers-reduced-motion:reduce){*,*::after,*::before{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important;transition-delay:0s!important}}
+</style>
+</head>
+<body>
+<section id="cover"><div class="rig"></div><div class="t"><h1 class="type">حفلة أرينا صحارا</h1><p class="sub type">تصميم المسرح والشاشات والإضاءة</p></div><div class="fascia"></div></section>
+<section id="date"><div class="n type">21.1.2027</div><p class="sub type">الخميس، أرينا صحارا</p></section>
+<section id="size"><div><h2>مقاس المسرح</h2><div class="big">25<b>×</b>10</div><p class="sub">عرض 25 متر وعمق 10 متر</p></div><svg viewBox="-14.6 -11.6 29.4 15.4" role="img" aria-label="مسقط المسرح، 25 متر عرض و10 متر عمق"></svg></section>
+<section id="show"></section>
+<section id="end"><div class="rig"></div><h1>شكراً</h1><div class="fascia"></div></section>
+<div id="hud"><div id="nav"></div></div>
+<script>
+const IMG = {"off": "off.jpg", "v1": "v1.jpg", "v2": "v2.jpg", "v3": "v3.jpg", "v4": "v4.jpg", "v5": "v5.jpg", "v6": "v6.jpg", "v7": "v7.jpg", "v8": "v8.jpg"}, CLIP = {"hold1": "hold1.mp4", "hold2": "hold2.mp4", "hold3": "hold3.mp4", "hold4": "hold4.mp4", "hold5": "hold5.mp4", "hold6": "hold6.mp4", "in1": "in1.mp4", "in2": "in2.mp4", "in3": "in3.mp4", "in4": "in4.mp4", "in5": "in5.mp4", "in6": "in6.mp4"};
+// [section, picture or light step, label]. A number k plays the switch-on clip in<k>, then loops hold<k>
+const STEPS = [
+  ['cover'], ['date'], ['size'],
+  ['show', 'off',    'المسرح قبل التشغيل'],
+  ['show', 1,        'البيمات'],
+  ['show', 2,        'أرضية المسرح والواجهة الأمامية'],
+  ['show', 3,        'الشاشات اليمين واليسار'],
+  ['show', 4,        'الشاشة الوسط'],
+  ['show', 5,        'الشاشة العلوية'],
+  ['show', 6,        'باقي الإضاءات'],
+  ['show', 'v1', 'المسرح من فوق على اليمين'],
+  ['show', 'v2', 'المسرح من الممر'],
+  ['show', 'v3', 'المسرح من الزاوية اليمين'],
+  ['show', 'v4', 'المسرح من آخر الصالة'],
+  ['show', 'v5', 'المسرح من الجنب'],
+  ['show', 'v6', 'المسرح من فوق'],
+  ['show', 'v7', 'من فوق، الزاوية اليمين'],
+  ['show', 'v8', 'من فوق، الزاوية اليسار'],
+  ['end'],
+];
+const $ = s => document.querySelector(s), show = $('#show'), hud = $('#hud'), nav = $('#nav');
+
+// cover: the light bars of the real stage front, tight in the middle and opening to the sides
+document.querySelectorAll('.fascia').forEach(f => { let x = 0;
+  while (x < 8.85) { for (const s of x ? [-1, 1] : [1]) { const i = document.createElement('i');
+      i.style.cssText = `left:${50 + s * x * 5.4}%;height:${13 * (1 - .72 * (x / 9) ** 1.5)}vh;--d:${x / 9}`; f.append(i); }
+    x += .16 + .24 * (x / 9) ** 1.4; } });
+
+// beams of the cover and the last page: the lamps of the front truss with their real positions, angles and colours
+{ const h = [], V = '#6a35ff', B = '#1f86ff', W = '#c9dcff';
+  // each colour is drawn once as a picture; the page then only turns it, which stays smooth on a big screen
+  const pic = (c, w) => { const k = document.createElement('canvas'), x = k.getContext('2d'); k.width = 205; k.height = 1600; const r = w / 360;
+    const g = x.createConicGradient(-Math.PI / 2 - w * Math.PI / 180, 102.5, 1600); g.addColorStop(0, c + '00'); g.addColorStop(r, c); g.addColorStop(2 * r, c + '00'); g.addColorStop(1, c + '00');
+    x.fillStyle = g; x.fillRect(0, 0, 205, 1600); const m = x.createLinearGradient(0, 1600, 0, 0); m.addColorStop(0, '#000f'); m.addColorStop(.4, '#0009'); m.addColorStop(.92, '#0000');
+    x.globalCompositeOperation = 'destination-in'; x.fillStyle = m; x.fillRect(0, 0, 205, 1600); return k.toDataURL(); };
+  const css = document.createElement('style'); css.textContent = [[B, 3.2, 'b'], [V, 3.2, 'v'], [W, 2, 'w']].map(([c, w, n]) => `.rig i.${n}{background-image:url(${pic(c, w)})}`).join(''); document.head.append(css);
+  [[.69, 6, B], [1.37, -14, W], [1.99, 33, B], [3.24, 49, V], [4.52, 60, B], [5.12, 9, W], [7.07, -32, V], [8.72, 1, B], [9.45, 14, W], [10.28, 32, V], [11.9, 55, B]].forEach(([x, a, c], n) => {
+    for (const s of [-1, 1]) { const v = `--x:${50 + s * x * 3.95}%;--t:${(.15 + n * .1).toFixed(2)}s;--t2:${(1.5 + (10 - n) * .16).toFixed(2)}s`;
+      h.push(`<i class="${c === W ? 'w' : c === V ? 'v' : 'b'}" style="${v};--a:${s * a}deg;--from:${s * (a > 0 ? -46 : 46)}deg;--o:${c === W ? .22 : .8};--end:${s * 93}deg;--v:${s * (n % 2 ? 5 : -5)}deg;--s:${5 + n % 3}s"></i><b style="${v}"></b>`); } });
+  document.querySelectorAll('.rig').forEach(r => r.innerHTML = h.join('')); }
+
+// plan, drawn from the same dimensions as the 3D model (metres)
+{ const svg = $('#size svg'), P = [], add = (d, c, n) => P.push(`<path class="l ${c}" pathLength="1" style="--d:${n}" d="${d}"/>`);
+  add('M-12.5 0H12.5V-10H-12.5Z', '', 0);
+  for (const s of [-1, 1]) { for (let i = 0; i < 5; i++) add(`M${s * 9} ${-.3 * (i + 1)}H${s * 11.5}`, 'd', 2);
+    add(`M${s * 9} 0V-1.5M${s * 11.5} 0V-1.5`, 'd', 2);
+    add(`M${s * 7.05} -8.7L${s * 9.05} -6.3L${s * 12.42} -5.6`, 's', 4); }
+  add('M-5 -9H5', 's', 3); add('M-6.2 -8.6V-8.9H6.2V-8.6', 'p', 2);
+  add('M-12.5 1.1H12.5M-12.5 .8V1.4M12.5 .8V1.4', 'd', 5); add('M13.5 0V-10M13.2 0H13.8M13.2 -10H13.8', 'd', 5);
+  svg.innerHTML = P.join('') + '<text x="0" y="2.25">25 m</text><text transform="translate(14.45 -5) rotate(-90)">10 m</text><text class="a" x="0" y="3.5">الجمهور</text>'; }
+
+const bytes = b64 => Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+const pics = {}, vids = {};
+STEPS.forEach(([sec, im], i) => {
+  if (typeof im === 'string') { const e = new Image(); e.src = IMG[im]; e.alt = STEPS[i][2]; e.style.zIndex = 5000 + i; show.append(e); pics[i] = e; }
+  const b = document.createElement('button'); b.ariaLabel = 'صفحة ' + (i + 1); b.onclick = () => { b.blur(); go(i); }; nav.append(b);
+});
+for (const c in CLIP) { const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto'; v.loop = c.startsWith('hold');
+  v.src = CLIP[c].endsWith('.mp4') ? CLIP[c] : URL.createObjectURL(new Blob([bytes(CLIP[c])], { type: 'video/mp4' })); CLIP[c] = 0; show.append(v); vids[c] = v; }
+
+// typing on the first two pages
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, wait = ms => new Promise(r => setTimeout(r, ms));
+const ink = t => t.replace(/\./g, '<b>.</b>');
+document.querySelectorAll('.type').forEach(e => { const t = e.textContent; e.dataset.t = t; e.innerHTML = `<span class="ghost">${ink(t)}</span><span class="live" aria-hidden="true"></span>`; e.setAttribute('aria-label', t); });
+let typing = 0;
+async function type(sec) { const my = ++typing, lines = [...sec.querySelectorAll('.type')].map(e => [e.lastChild, e.dataset.t]);
+  lines.forEach(([l, t]) => { l.className = 'live'; l.innerHTML = calm ? ink(t) : ''; }); if (calm) return;
+  await wait(200);
+  for (const [l, t] of lines) { if (my !== typing) return; l.classList.add('typing', 'wait'); await wait(90); l.classList.remove('wait');
+    for (let i = 1; i <= t.length; i++) { if (my !== typing) return; l.innerHTML = ink(t.slice(0, i)); await wait(26 + Math.random() * 24); }
+    l.classList.add('wait'); await wait(90); if (l !== lines.at(-1)[0]) l.classList.remove('typing'); }
+  await wait(1800); if (my === typing) lines.at(-1)[0].classList.remove('typing'); }
+
+// clips: a new one goes on top only when its first frame is ready, so there is never a black gap
+let z = 1, token = 0, top_ = null;
+function put(name, my, soft) { const v = vids[name]; v.pause(); v.currentTime = 0;
+  v.requestVideoFrameCallback(() => { if (my !== token) return; const old = top_; top_ = v; v.style.zIndex = ++z; v.style.visibility = 'visible';
+    if (soft && old && old !== v) v.animate([{ opacity: 0 }, { opacity: 1 }], 350);   // the waves are at another point of their loop, so blend
+    if (old && old !== v) setTimeout(() => { if (top_ !== old) { old.pause(); old.style.visibility = 'hidden'; } }, soft ? 420 : 80); });
+  v.play().catch(() => {}); }
+function lights(k, animate) { const my = ++token; 
+  if (!animate || calm) return put('hold' + k, my, true);
+  vids['in' + k].onended = () => { if (my === token) put('hold' + k, my); };
+  put('in' + k, my, true); }
+
+let cur = -1, timer;
+function wake() { hud.classList.remove('hide'); clearTimeout(timer); if (STEPS[cur][1]) timer = setTimeout(() => hud.classList.add('hide'), 3200); }
+function go(i) {
+  i = Math.max(0, Math.min(STEPS.length - 1, i)); if (i === cur) return;
+  const next = i === cur + 1, k = STEPS[i][1]; cur = i;
+  document.querySelectorAll('section').forEach(s => s.classList.toggle('on', s.id === STEPS[i][0]));
+  for (const p in pics) pics[p].classList.toggle('on', +p === i);
+  if (typeof k === 'number') lights(k, next);
+  else { token++; if (top_) setTimeout(() => { if (typeof STEPS[cur][1] !== 'number') top_.pause(); }, 900); }
+  [...nav.children].forEach((b, n) => { b.classList.toggle('past', n < i); b.classList.toggle('now', n === i); });
+  if (i < 2) type(i ? $('#date') : $('#cover')); else typing++;
+  wake();
+}
+// one scroll gesture = one step, however long the wheel or trackpad keeps sending events
+let last = 0, stepAt = 0;
+addEventListener('wheel', e => { e.preventDefault(); if (e.ctrlKey || Math.abs(e.deltaY) < 4) return;
+  const t = performance.now(), fresh = t - last > 140; last = t;
+  if (t - stepAt > 650 && (fresh || t - stepAt > 1600)) { stepAt = t;
+    go(cur + Math.sign(e.deltaY)); } }, { passive: false });
+addEventListener('keydown', e => {
+  if (['ArrowDown', 'ArrowLeft', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); go(cur + 1); }
+  else if (['ArrowUp', 'ArrowRight', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); go(cur - 1); }
+  else if (e.key === 'Home') go(0); else if (e.key === 'End') go(STEPS.length - 1);
+  else if (e.code === 'KeyF') document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+});
+let ty; addEventListener('touchstart', e => ty = e.touches[0].clientY);
+addEventListener('touchend', e => { const d = ty - e.changedTouches[0].clientY; if (Math.abs(d) > 40) go(cur + Math.sign(d)); });
+addEventListener('mousemove', wake);
+go(0);
+</script>
+</body>
+</html>
